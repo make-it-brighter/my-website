@@ -36,4 +36,4 @@ To put it online with GitHub Pages: in this repository's Settings, open Pages, c
 
 ## The old website
 
-The Next.js portfolio that used to live here is decommissioned. Its last version is preserved under the git tag `legacy-nextjs`.
+The Next.js portfolio that used to live here is decommissioned. Its last version is preserved in the git history at commit `242f34f` ("remove duplicate root folders"). To browse it, open https://github.com/make-it-brighter/my-website/tree/242f34fb189f3b43e3d08c4883bd00982d1c1ff2.
