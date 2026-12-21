@@ -16,7 +16,9 @@ This repository holds a full copy of [rajpreet.dev](https://rajpreet.dev) as it 
 
 ## Refreshing the backup
 
-From the repository root:
+A GitHub Action (`.github/workflows/refresh-backup.yml`) refreshes the backup automatically at 11:17 Singapore time on the 1st of every month, and commits only when the live site has changed. To run it now, open the Actions tab, choose "Refresh rajpreet.dev backup", and click "Run workflow". If the download does not look like the real site, the run fails and the backup is left as it was.
+
+To refresh by hand, from the repository root:
 
 ```bash
 bash scripts/backup.sh

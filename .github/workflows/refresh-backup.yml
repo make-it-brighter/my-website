@@ -1,0 +1,36 @@
+name: Refresh rajpreet.dev backup
+
+on:
+  schedule:
+    # 03:17 UTC on the 1st of every month (11:17 in Singapore)
+    - cron: "17 3 1 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-backup
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the live site
+        run: bash scripts/backup.sh
+
+      - name: Commit any changes
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "The live site has not changed since the last backup."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Refresh backup of rajpreet.dev ($(date -u +%Y-%m-%d))"
+          git push
