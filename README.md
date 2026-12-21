@@ -31,9 +31,4 @@ To preview locally:
 ```bash
 python3 -m http.server 8000
 ```
-
 To put it online with GitHub Pages: in this repository's Settings, open Pages, choose "Deploy from a branch", and pick `main` with the `/ (root)` folder. The `.nojekyll` file makes GitHub serve the files exactly as they are. To serve it at rajpreet.dev, add the domain in the same Pages settings and point the domain's DNS at GitHub Pages.
-
-## The old website
-
-The Next.js portfolio that used to live here is decommissioned. Its last version is preserved in the git history at commit `242f34f` ("remove duplicate root folders"). To browse it, open https://github.com/make-it-brighter/my-website/tree/242f34fb189f3b43e3d08c4883bd00982d1c1ff2.
